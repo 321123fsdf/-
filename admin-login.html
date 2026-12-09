@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>관리자 로그인 | Project: Pestilence</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin-login.js" defer></script>
+</head>
+<body>
+  <main class="login">
+    <a href="/board.html">커뮤니티 게시판으로</a>
+    <h1>관리자 로그인</h1>
+    <section aria-label="관리자 계정">
+      <form id="admin-login-form">
+        <label for="username">웹사이트 사용자 이름</label>
+        <input id="username" name="username" autocomplete="username" maxlength="50" required>
+        <label for="password">비밀번호</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="login-submit" type="submit">로그인</button>
+      </form>
+      <a id="roblox-login" class="login-action" href="/admin/auth/roblox" hidden>Roblox로 로그인</a>
+      <p id="feedback" role="alert" data-error="true" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

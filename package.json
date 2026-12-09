@@ -1,0 +1,26 @@
+{
+  "name": "project-pestilence-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Project: Pestilence community board",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:console": "node --test scripts/console-execution.test.js",
+    "test:posts": "node --test scripts/post-board.test.js",
+    "test:database-config": "node --test scripts/database-config.test.js",
+    "create-user": "node scripts/create-user.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "mariadb": "^3.4.5"
+  }
+}

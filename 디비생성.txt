@@ -1,0 +1,38 @@
+-- MariaDB database and tables for Project: Pestilence
+-- For AWS RDS, add connection options: -h "RDS_ENDPOINT" -P 3306 -u "DB_USER"
+-- After connecting to MariaDB, run: SOURCE 디비생성.txt;
+
+CREATE DATABASE IF NOT EXISTS main
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE main;
+
+CREATE TABLE IF NOT EXISTS users (
+  username VARCHAR(50) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  PRIMARY KEY (username)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS posts (
+  post_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  username VARCHAR(50) NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  content MEDIUMTEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (post_id),
+  KEY idx_posts_created_at (created_at),
+  KEY idx_posts_username (username),
+  CONSTRAINT fk_posts_user
+    FOREIGN KEY (username) REFERENCES users (username)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS user_sessions (
+  session_id VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  session_data MEDIUMTEXT NOT NULL,
+  expires_at DATETIME(3) NOT NULL,
+  PRIMARY KEY (session_id),
+  KEY idx_user_sessions_expires_at (expires_at)
+) ENGINE=InnoDB;

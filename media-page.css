@@ -1,0 +1,21 @@
+.media-page {
+  background:#000;
+  min-height:100svh;
+  overflow:hidden;
+}
+.media-stage {
+  position:fixed;
+  inset:0;
+  display:grid;
+  place-items:center;
+  background:#000;
+}
+.media-stage video {
+  display:block;
+  width:560px;
+  max-width:85vw;
+  height:auto;
+  max-height:70dvh;
+  object-fit:contain;
+  object-position:center;
+}

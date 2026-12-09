@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roblox 관리자 콘솔 | Project: Pestilence</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/board.html">커뮤니티 게시판으로</a>
+      <h1>Roblox 관리자 콘솔</h1>
+      <div class="toolbar">
+        <p id="connection" aria-live="polite">접속 중인 서버를 불러오는 중입니다…</p>
+        <div>
+          <button id="refresh" type="button">새로고침</button>
+          <button id="logout" type="button">로그아웃</button>
+        </div>
+      </div>
+    </header>
+    <p id="feedback" role="status"></p>
+    <div class="layout">
+      <section aria-labelledby="servers-heading">
+        <h2 id="servers-heading">접속 중인 서버</h2>
+        <div id="servers"></div>
+      </section>
+      <section aria-labelledby="command-heading">
+        <h2 id="command-heading">Adonis 콘솔</h2>
+        <p id="selection">접속 중인 서버를 선택해 주세요.</p>
+        <h3>플레이어</h3>
+        <p id="players-status">서버를 선택하면 플레이어 목록이 표시됩니다.</p>
+        <ul id="players"></ul>
+        <form id="command-form">
+          <label for="command">명령어</label>
+          <input id="command" autocomplete="off" spellcheck="false" maxlength="4000" value="status" required aria-describedby="command-help">
+          <p id="command-help">Adonis 명령어를 입력하세요. 예: <code>:givescrap all 100</code>, <code>:setstamina PLAYER 50</code>. 접두사가 없으면 게임에 설정된 관리자 접두사를 사용합니다. <code>status</code>로 브리지 연결을 확인할 수 있으며, 기존 <code>-kick USER_ID</code> 단축 명령어도 사용할 수 있습니다. 대상은 플레이어 이름, <code>id-USER_ID</code> 또는 <code>all</code>로 지정하세요. <code>me</code>와 플레이어 메뉴를 사용하려면 관리자 계정의 Roblox ID를 설정하고 해당 서버에 접속해야 합니다.</p>
+          <button id="send" type="submit" disabled>명령어 실행</button>
+        </form>
+        <form id="script-form">
+          <label for="script-source">서버 스크립트</label>
+          <textarea id="script-source" rows="10" maxlength="12000" spellcheck="false" required
+            aria-describedby="script-help" placeholder="print('웹 콘솔에서 보낸 메시지')"></textarea>
+          <p id="script-help">선택한 게임 서버에서 실행됩니다. game, workspace, server (Adonis), service, player 전역 변수를 사용할 수 있습니다. player는 설정된 Roblox 계정이 접속 중일 때 해당 플레이어를 가리킵니다. 출력은 아래에 표시됩니다. LoadStringEnabled가 이미 활성화되어 있으면 기본 Luau를 사용하고, 그 외에는 Adonis의 Lua 컴파일러를 사용합니다. 대기 중인 작업은 15초 후 시간 초과 처리됩니다.</p>
+          <button id="run-script" type="submit" disabled>서버 스크립트 실행</button>
+        </form>
+        <h3>명령어 실행 기록</h3>
+        <ol id="history"></ol>
+        <h3>서버 출력</h3>
+        <p id="output-status">서버를 선택하면 출력 내용이 표시됩니다.</p>
+        <ol id="output"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
